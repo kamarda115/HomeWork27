@@ -1,13 +1,10 @@
-﻿using System;
-using System.IO;
-using System.Linq;
+﻿namespace HomeWork27;
 
-class Program
+internal abstract class Program
 {
-    static void Main()
+    private static void Main()
     {
         var filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "..", "dictionary.txt");
-
         var words = File.ReadAllLines(filePath).ToList();
 
         Random random = new Random();
@@ -16,12 +13,11 @@ class Program
         char[] hiddenWord = new string('*', selectedWord.Length).ToCharArray();
 
         int attempts = 0;
-        int maxAttempts = 10;
 
         while (true)
         {
             Console.WriteLine("Слово: " + new string(hiddenWord));
-            Console.Write("Введите букву или слово: ");
+            Console.Write("Введите букву: ");
             string input = Console.ReadLine();
 
             if (input.Length == 1)
@@ -41,32 +37,18 @@ class Program
                 if (!isLetterFound)
                 {
                     attempts++;
-                    Console.WriteLine("Нет такой буквы. Попыток осталось: " + (maxAttempts - attempts));
+                    Console.WriteLine("Нет такой буквы!");
                 }
-            }
-            else if (input.Length == selectedWord.Length && input == selectedWord)
-            {
-                Console.WriteLine("Вы выиграли! Слово было: " + selectedWord);
-                Console.WriteLine("Вы угадали слово за " + attempts + " попыток.");
-                break;
+
+                if (new string(hiddenWord) == selectedWord)
+                {
+                    Console.WriteLine($"Вы выиграли! Слово было: \"{selectedWord}\". Вы угадали его за {attempts + 1} попыток.");
+                    break;
+                }
             }
             else
             {
-                attempts++;
-                Console.WriteLine("Неверное слово. Попыток осталось: " + (maxAttempts - attempts));
-            }
-
-            if (new string(hiddenWord) == selectedWord)
-            {
-                Console.WriteLine("Вы выиграли! Слово было: " + selectedWord);
-                Console.WriteLine("Вы угадали слово за " + attempts + " попыток.");
-                break;
-            }
-
-            if (attempts >= maxAttempts)
-            {
-                Console.WriteLine("Игра окончена! Слово было: " + selectedWord);
-                break;
+                Console.WriteLine("Пожалуйста, введите только одну букву.");
             }
         }
     }
