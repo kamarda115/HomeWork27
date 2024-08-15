@@ -4,8 +4,25 @@ internal abstract class Program
 {
     private static void Main()
     {
-        var filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "..", "dictionary.txt");
-        var words = File.ReadAllLines(filePath).ToList();
+        var projectDirectory = Directory.GetParent(Directory.GetCurrentDirectory()).Parent.Parent.FullName;
+        var dictionaryPath = Path.Combine(projectDirectory, "dictionary.txt");
+        var usedWordsPath = Path.Combine(projectDirectory, "used_words.txt");
+
+        var words = File.ReadAllLines(dictionaryPath).ToList();
+        var usedWords = new HashSet<string>();
+
+        if (File.Exists(usedWordsPath))
+        {
+            usedWords = File.ReadAllLines(usedWordsPath).ToHashSet();
+        }
+
+        words = words.Where(word => !usedWords.Contains(word)).ToList();
+
+        if (words.Count == 0)
+        {
+            Console.WriteLine("Все слова уже использованы.");
+            return;
+        }
 
         Random random = new Random();
         string selectedWord = words[random.Next(words.Count)];
@@ -65,5 +82,7 @@ internal abstract class Program
                 break;
             }
         }
+
+        File.AppendAllLines(usedWordsPath, new[] { selectedWord });
     }
 }
