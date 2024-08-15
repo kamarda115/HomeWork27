@@ -17,7 +17,7 @@ internal abstract class Program
         while (true)
         {
             Console.WriteLine("Слово: " + new string(hiddenWord));
-            Console.Write("Введите букву: ");
+            Console.Write("Введите букву или слово целиком: ");
             string input = Console.ReadLine();
 
             if (input.Length == 1)
@@ -46,9 +46,15 @@ internal abstract class Program
                     break;
                 }
             }
+            else if (input == selectedWord)
+            {
+                Console.WriteLine($"Вы выиграли! Слово было: \"{selectedWord}\". Вы угадали его за {attempts + 1} попыток.");
+                break;
+            }
             else
             {
-                Console.WriteLine("Пожалуйста, введите только одну букву.");
+                attempts++;
+                Console.WriteLine("Неверное слово.");
             }
         }
     }
